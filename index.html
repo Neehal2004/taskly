@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskly</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="main.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <nav class="navbar md:navbar-expand navbar-taskly" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" href="#board">Taskly</a>
+            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+                <div class="drawer-header">
+                    <h2 class="drawer-title fs-5 mb-0" id="navbarDrawerLabel">Taskly</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                </div>
+                <div class="drawer-body mb-2 md:mb-0">
+                    <ul class="nav navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#board">Board</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#calendar">Calendar</a>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" type="button" data-bs-toggle="menu" data-bs-target="#teamMenu" aria-controls="teamMenu" aria-expanded="false">
+                                Team
+                            </button>
+                            <div class="menu" id="teamMenu" role="menu">
+                                <a class="menu-item" href="#members" role="menuitem">Members</a>
+                                <a class="menu-item" href="#invite" role="menuitem">Invite teammate</a>
+                                <a class="menu-item" href="#settings" role="menuitem">Board settings</a>
+                            </div>
+                        </li>
+                    </ul>
+                    <button type="button" class="btn-solid theme-primary btn-taskly" id="openNewTaskBtn" data-bs-toggle="dialog" data-bs-target="#newTaskDialog">
+                        + New task
+                    </button>
+                </div>
+            </dialog>
+        </div>
+    </nav>
+
+    <main class="container py-4 md:py-5" id="board">
+        <header class="mb-4">
+            <h1 class="h2 fw-bold mb-1">Website launch</h1>
+            <p class="text-secondary mb-0" id="totalTasksText">0 tasks across 3 lists</p>
+        </header>
+
+        <section class="row g-3 mb-5" aria-label="Task summary">
+            <div class="col-12 md:col-4">
+                <div class="stat-card text-center">
+                    <div class="stat-number" id="statToDo">0</div>
+                    <div class="stat-label">To do</div>
+                </div>
+            </div>
+            <div class="col-12 md:col-4">
+                <div class="stat-card text-center">
+                    <div class="stat-number" id="statInProgress">0</div>
+                    <div class="stat-label">In progress</div>
+                </div>
+            </div>
+            <div class="col-12 md:col-4">
+                <div class="stat-card text-center">
+                    <div class="stat-number" id="statDone">0</div>
+                    <div class="stat-label">Done</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="row g-4" aria-label="Task board">
+            <div class="col-12 md:col-4">
+                <div class="board-col-header d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="col-title">To do</h2>
+                    <span class="count-pill bg-secondary" id="countToDo" aria-label="0 tasks">0</span>
+                </div>
+                <div class="d-flex flex-column gap-3" data-list="todo" id="todo"></div>
+            </div>
+
+            <div class="col-12 md:col-4">
+                <div class="board-col-header d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="col-title">In progress</h2>
+                    <span class="count-pill bg-taskly-brand" id="countInProgress" aria-label="0 tasks">0</span>
+                </div>
+                <div class="d-flex flex-column gap-3" data-list="inprogress" id="inprogress"></div>
+            </div>
+
+            <div class="col-12 md:col-4">
+                <div class="board-col-header d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="col-title">Done</h2>
+                    <span class="count-pill bg-success" id="countDone" aria-label="0 tasks">0</span>
+                </div>
+                <div class="d-flex flex-column gap-3" data-list="done" id="done"></div>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="dialog" id="newTaskDialog" aria-labelledby="newTaskDialogLabel" data-bs-theme="light">
+        <form id="newTaskForm" novalidate>
+            <div class="dialog-header">
+                <h2 class="dialog-title fs-5 fw-semibold mb-0" id="newTaskDialogLabel">New task</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+            </div>
+            <div class="dialog-body">
+                <div class="mb-3">
+                    <label for="taskTitle" class="form-label small fw-medium">Title</label>
+                    <input type="text" class="form-control" id="taskTitle" name="title" placeholder="What needs doing?" required>
+                    <div class="invalid-feedback" id="taskTitleError">Please enter a task title.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="taskNotes" class="form-label small fw-medium">Notes</label>
+                    <textarea class="form-control" id="taskNotes" name="notes" rows="3" placeholder="Add a short description (optional)"></textarea>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col">
+                        <label for="taskList" class="form-label small fw-medium">List</label>
+                        <select class="form-control" id="taskList" name="list">
+                            <option value="todo" selected>To do</option>
+                            <option value="inprogress">In progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label for="taskDuedate" class="form-label small fw-medium">Due date</label>
+                        <input type="date" class="form-control" id="taskDuedate" name="dueDate">
+                    </div>
+                </div>
+                <fieldset class="mb-3 border-0 p-0">
+                    <legend class="form-label small fw-medium d-block float-none w-auto mb-2">Priority</legend>
+                    <input type="hidden" id="taskPriority" name="priority" value="Medium">
+                    <div class="input-group priority-group" role="group" aria-label="Task priority">
+                        <button class="btn-outline theme-success input-group-btn priority-btn" type="button" data-priority="Low" aria-pressed="false">Low</button>
+                        <button class="btn-outline theme-warning input-group-btn priority-btn active" type="button" data-priority="Medium" aria-pressed="true">Medium</button>
+                        <button class="btn-outline theme-danger input-group-btn priority-btn" type="button" data-priority="High" aria-pressed="false">High</button>
+                    </div>
+                </fieldset>
+                <div class="form-field">
+                    <input type="checkbox" id="checkLabel" name="remind" class="check">
+                    <label for="checkLabel">Remind me the day before</label>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Cancel</button>
+                <button type="submit" class="btn-solid theme-primary btn-taskly" id="addTaskBtn">Add task</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="dialog" id="deleteConfirmDialog" aria-labelledby="deleteDialogLabel" data-bs-theme="light">
+        <div class="dialog-header">
+            <h2 class="dialog-title fs-5 fw-semibold mb-0" id="deleteDialogLabel">Delete task?</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </div>
+        <div class="dialog-body">
+            <p class="mb-0" id="deleteDialogText">This task will be removed from the board.</p>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog" id="keepTaskBtn">Keep it</button>
+            <button type="button" class="btn-solid theme-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+    </dialog>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+</body>
+</html>
